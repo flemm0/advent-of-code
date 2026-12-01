@@ -1,0 +1,6 @@
+# Maven
+target/
+
+# Puzzle inputs
+src/main/resources/**/*.txt
+src/test/resources/**/*.txt
