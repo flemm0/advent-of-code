@@ -8,10 +8,13 @@ import java.lang.reflect.Method;
  * No arguments runs every day; a day alone runs both of its parts.
  */
 public class Main {
+    private static final String SEPARATOR = "=".repeat(30);
+
     public static void main(String[] args) {
         Integer onlyDay = args.length > 0 ? parseArg(args[0], "day", 1, 25) : null;
         Integer onlyPart = args.length > 1 ? parseArg(args[1], "part", 1, 2) : null;
 
+        System.out.println();
         System.out.println("Advent of Code 2026!");
         int first = onlyDay != null ? onlyDay : 1;
         int last = onlyDay != null ? onlyDay : 25;
@@ -26,6 +29,9 @@ public class Main {
                 }
                 continue; // day is not implemented yet
             }
+            System.out.println();
+            System.out.println(SEPARATOR);
+            System.out.println();
             System.out.println("Day " + day + ":");
             if (onlyPart == null || onlyPart == 1) {
                 runPart(solver, "solvePartOne", "  Part 1: ", onlyPart != null);
