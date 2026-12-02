@@ -16,4 +16,14 @@ class Day02SolverTest {
     void testPartOneSolution(String program, long expected) {
         assertEquals(expected, Day02Solver.solvePartOne(Day02Input.fromString(program)));
     }
+
+    @ParameterizedTest(name = "{0} -> {1}")
+    @CsvSource({
+        "vrvbvg, 33",
+        "groovyyoyo, 55",
+        "roygbvroygbvroygbv, 103"
+    })
+    void testPartTwoSolution(String program, long expected) {
+        assertEquals(expected, Day02Solver.solvePartTwo(Day02Input.fromString(program)));
+    }
 }
