@@ -6,7 +6,7 @@ class Q12Test extends AnyFunSuite:
 
   val (presents, regions) = parseInput("2025_Q12_test.txt")
   
-  test ("q12 test") {
+  test ("q12 part 1 test") {
     val result = regionsThatCanFitPresents(presents, regions)
     assert(result == 1)
   }

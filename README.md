@@ -13,12 +13,17 @@ standalone project in its own folder, with its own language and build tool.
 Run these from the repo root, or use the build tool directly in a year's folder:
 
 ```bash
-make               # list all commands
-make test          # run the tests for every year
-make test-2026     # run one year's tests
-make run-2025      # run all 2025 solutions
-make run-2026 Q=1  # run one 2026 solution
+make                     # list all commands
+make test                # run the tests for every year
+make test-2026           # run one year's tests
+make test-2026 q=1       # run the tests for one question
+make test-2026 q=1 p=2   # run the tests for one part of a question
+make run                 # run every year's solutions
+make run-2025            # run all 2025 solutions
+make run-2025 q=3 p=2    # run one part of one 2025 question
 ```
+
+`q` and `p` work on every `test-*` and `run-*` target. `p` needs `q`.
 
 ## Puzzle inputs
 
