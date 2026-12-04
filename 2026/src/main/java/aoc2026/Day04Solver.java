@@ -47,6 +47,14 @@ public class Day04Solver {
             .reduce(0L, Long::sum);
     }
 
+    public static Long solvePartTwo() {
+        return solvePartTwo(Day04Input.fromResource(INPUT_FILE));
+    }
+
+    static Long solvePartTwo(Day04Input input) {
+        return Long.valueOf(minimumBarcodeInstructions(String.join("", input.barcodes)));
+    }
+
     public static Integer minimumBarcodeInstructions(String barcode) {
         for (int chunkSize = 1; chunkSize < barcode.length(); chunkSize++) {
            int nElements = (barcode.length() + chunkSize - 1) / chunkSize;

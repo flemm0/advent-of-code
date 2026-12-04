@@ -17,4 +17,24 @@ class Day04SolverTest {
             ???""";
         assertEquals(16, Day04Solver.solvePartOne(Day04Input.fromString(barcodes)));
     }
+
+    @Test
+    void testPartTwoSolution() {
+        String document = """
+            rro??
+            ?g
+            ?g???
+            ??r?????
+            ??g?
+            ??
+            yy?v?o
+            ???v
+            b?g??
+            ?y??v?or
+            ????r?o
+            ??
+            ?????
+            ?r??v?r""";
+        assertEquals(16, Day04Solver.solvePartTwo(Day04Input.fromString(document)));
+    }
 }
