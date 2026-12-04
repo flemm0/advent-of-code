@@ -5,7 +5,6 @@ import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
-import java.util.stream.IntStream;
 
 class Day03Input {
 
@@ -38,6 +37,33 @@ class Day03Input {
     }
 }
 
+record Coordinate(int x, int y) { }
+
+record Diagonal(Coordinate p1, Coordinate p2) {
+    // always order p1 and p2 by x then y coordinates
+    private static final Comparator<Coordinate> ORDER =
+        Comparator.comparing(Coordinate::x).thenComparing(Coordinate::y);
+    
+    public Diagonal {
+        if (ORDER.compare(p1, p2) > 0) {
+            Coordinate tmp = p1;
+            p1 = p2;
+            p2 = tmp;
+        }
+    }
+
+    public Diagonal otherDiagonal() {
+        return new Diagonal(
+            new Coordinate(p1.x(), p2.y()),
+            new Coordinate(p2.x(), p1.y())
+        );
+    }
+
+    public boolean isSquareDiagonal() {
+        return Math.abs(p1.x() - p2.x()) == Math.abs(p1.y() - p2.y());
+    }
+}
+
 public class Day03Solver {
 
     private static final String INPUT_FILE = "Day03_Input.txt";
@@ -46,46 +72,34 @@ public class Day03Solver {
         return solvePartOne(Day03Input.fromResource(INPUT_FILE));
     }
 
-    static Long solvePartOne(Day03Input input) {
-        List<List<Character>> grid = input.grid;
-        Map<Integer, List<List<Integer>>> treePairRowMap = new HashMap<>();
-        for (int row = 0; row <= grid.size() - 1; row++) {
-            List<Character> currentRow = grid.get(row);
-            // get all tree positions in current row
-            List<Integer> treePositions = IntStream.range(0, currentRow.size())
-                .filter(i -> currentRow.get(i).equals('#'))
-                .boxed()
-                .toList();
-            List<List<Integer>> pairs = IntStream.range(0, treePositions.size())
-                .boxed()
-                .flatMap(i -> IntStream.range(i + 1, treePositions.size())
-                    .mapToObj(j -> List.of(treePositions.get(i), treePositions.get(j))))
-                .toList();
-            treePairRowMap.put(row, pairs);
-        }
-        Set<List<List<Integer>>> squares = new HashSet<>();
+    private static List<Coordinate> getTreeCoordinates(Day03Input input) {
+        var grid = input.grid;
+        List<Coordinate> treeCoordinates = new ArrayList<>();
         for (int row = 0; row < grid.size(); row++) {
-            List<List<Integer>> currentRow = treePairRowMap.get(row);
-            for (List<Integer> pair: currentRow) {
-                int distance = Math.abs(pair.get(0) - pair.get(1));
-                if (treePairRowMap.containsKey(row + distance)
-                        && treePairRowMap.get(row + distance).contains(pair)) {
-                    squares.add(List.of(
-                        List.of(row, pair.get(0)),
-                        List.of(row, pair.get(1)),
-                        List.of(row + distance, pair.get(0)),
-                        List.of(row + distance, pair.get(1))
-                    ));
+            for (int col = 0; col < grid.get(row).size(); col++) {
+                if (grid.get(row).get(col) == '#') {
+                    treeCoordinates.add(new Coordinate(col, row));
                 }
             }
         }
-        return (long) squares.size();
+        return treeCoordinates;
+    }
+
+    static Long solvePartOne(Day03Input input) {
+        var treeCoordinates = getTreeCoordinates(input);
+        Set<Coordinate> trees = new HashSet<>(treeCoordinates);
+        long squareCount = 0;
+        for (int i = 0; i < treeCoordinates.size(); i++) {
+            for (int j = i + 1; j < treeCoordinates.size(); j++) {
+                Diagonal diagonal = new Diagonal(treeCoordinates.get(i), treeCoordinates.get(j));
+                if (diagonal.isSquareDiagonal()) {
+                    Diagonal otherDiagonal = diagonal.otherDiagonal();
+                    if (trees.contains(otherDiagonal.p1()) && trees.contains(otherDiagonal.p2())) {
+                        squareCount++;
+                    }
+                }
+            }
+        }
+        return squareCount / 2;
     }
 }
-
-/**
- * approach:
- * for each row, check every pair of '#' characters to see if another row
- * has the same pair of '#' characters evenly spaced apart where that row
- * is x rows away from the distance between the pair of '#' characters
- */
