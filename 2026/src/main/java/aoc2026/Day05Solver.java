@@ -59,6 +59,34 @@ public class Day05Solver {
         return resultingValues.stream().mapToLong(Long::longValue).sum();
     }
 
+    public static Long solvePartTwo() {
+        return solvePartTwo(Day05Input.fromResource(INPUT_FILE));
+    }
+
+    static Long solvePartTwo(Day05Input input) {
+        List<String> buttons = input.buttons;
+        Set<Long> resultingValues = new HashSet<>(Set.of(0L));
+        Set<Long> frontier = Set.of(0L);
+        while (!frontier.isEmpty()) {
+            Set<Long> newlyFound = new HashSet<>();
+            for (Long value: frontier) {
+                for (String button: buttons) {
+                    Long transformed = cappedTransformWithButton(value, button);
+                    if (resultingValues.add(transformed)) {
+                        newlyFound.add(transformed);
+                    }
+                }
+            }
+            frontier = newlyFound;
+        }
+        return resultingValues.stream().mapToLong(Long::longValue).sum();
+    }
+
+    private static Long cappedTransformWithButton(Long inputNum, String button) {
+        Long result = transformWithButton(inputNum, button);
+        return result > 9999 ? inputNum : result;
+    }
+
     private static String stripBrackets(String button) {
         return button.replaceAll("[\\[\\]]", "");
     }
