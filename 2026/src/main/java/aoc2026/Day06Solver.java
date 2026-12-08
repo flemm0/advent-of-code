@@ -1,5 +1,6 @@
 package aoc2026;
 
+import aoc2026.common.Coordinate;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
@@ -33,8 +34,6 @@ class Day06Input {
         }
     }
 }
-
-// Coordinate record is defined in Day03Solver already
 
 public class Day06Solver {
     private static final String INPUT_FILE = "Day06_Input.txt";

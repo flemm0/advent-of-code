@@ -1,5 +1,6 @@
 package aoc2026;
 
+import aoc2026.common.Coordinate;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
@@ -36,8 +37,6 @@ class Day03Input {
         }
     }
 }
-
-record Coordinate(int x, int y) { }
 
 record Diagonal(Coordinate p1, Coordinate p2) {
     // always order p1 and p2 by x then y coordinates

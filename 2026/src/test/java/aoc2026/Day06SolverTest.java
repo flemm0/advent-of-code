@@ -2,6 +2,7 @@ package aoc2026;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import aoc2026.common.Coordinate;
 import org.junit.jupiter.api.Test;
 
 class Day06SolverTest {
