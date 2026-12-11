@@ -1,5 +1,6 @@
 package aoc2026;
 
+import aoc2026.common.Direction;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
@@ -30,23 +31,6 @@ class Day09Input {
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
-    }
-}
-
-enum Direction {
-    UP(-1, 0), RIGHT(0, 1), DOWN(1, 0), LEFT(0, -1);
-
-    final int dr, dc;
-
-    Direction(int dr, int dc) { this.dr = dr; this.dc = dc; }
-
-    Direction opposite() {
-        return switch (this) {
-            case UP -> DOWN;
-            case RIGHT -> LEFT;
-            case DOWN -> UP;
-            case LEFT -> RIGHT;
-        };
     }
 }
 
