@@ -24,4 +24,9 @@ class Day11SolverTest {
     void testPartOneExample() {
         assertEquals(3545L, Day11Solver.solvePartOne(Day11Input.fromString(EXAMPLE)));
     }
+
+    @Test
+    void testPartTwoExample() {
+        assertEquals(40L, Day11Solver.solvePartTwo(Day11Input.fromString(EXAMPLE)));
+    }
 }
