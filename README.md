@@ -16,14 +16,14 @@ Run these from the repo root, or use the build tool directly in a year's folder:
 make                     # list all commands
 make test                # run the tests for every year
 make test-2026           # run one year's tests
-make test-2026 q=1       # run the tests for one question
-make test-2026 q=1 p=2   # run the tests for one part of a question
+make test-2026 d=1       # run the tests for one day
+make test-2026 d=1 p=2   # run the tests for one part of a day
 make run                 # run every year's solutions
 make run-2025            # run all 2025 solutions
-make run-2025 q=3 p=2    # run one part of one 2025 question
+make run-2025 d=3 p=2    # run one part of one 2025 day
 ```
 
-`q` and `p` work on every `test-*` and `run-*` target. `p` needs `q`.
+`d` and `p` work on every `test-*` and `run-*` target. `p` needs `d`.
 
 ## Puzzle inputs
 
