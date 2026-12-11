@@ -57,4 +57,24 @@ class Day10SolverTest {
     void testPartOneFullExample() {
         assertEquals(48384L, Day10Solver.solvePartOne(Day10Input.fromString(EXAMPLE)));
     }
+
+    @Test
+    void testPartTwoRegionOne() {
+        assertEquals(21L, Day10Solver.solvePartTwo(Day10Input.fromString(REGION_ONE)));
+    }
+
+    @Test
+    void testPartTwoRegionTwo() {
+        assertEquals(16L, Day10Solver.solvePartTwo(Day10Input.fromString(REGION_TWO)));
+    }
+
+    @Test
+    void testPartTwoRegionThree() {
+        assertEquals(34L, Day10Solver.solvePartTwo(Day10Input.fromString(REGION_THREE)));
+    }
+
+    @Test
+    void testPartTwoFullExample() {
+        assertEquals(11424L, Day10Solver.solvePartTwo(Day10Input.fromString(EXAMPLE)));
+    }
 }
